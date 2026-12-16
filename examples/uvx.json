@@ -3,7 +3,7 @@
     "fbetter-components": {
       "command": "uvx",
       "args": [
-        "fbetter-components-mcp==1.1.2"
+        "fbetter-components-mcp==1.1.1"
       ]
     }
   }

@@ -1,14 +1,16 @@
 # Fbetter Components
 
+[Agent installation guide](INSTALL.md) · [AI 客户端安装指南](INSTALL.zh-CN.md)
+
 这两个连接器将 AI 客户端发出的 MCP 消息从本地标准输入输出转发到福伯特远程服务。同一客户端选择一种方式即可。
 
 ## 接入方式
 
 支持远程 MCP 的客户端可选择 Streamable HTTP，填写 `https://www.fbetter.tech/mcp`。仅支持 stdio 的客户端可在对应软件包发布后使用以下命令。
 
-- Node.js 20 及以上版本使用 `npx -y fbetter-components-mcp@1.1.2`。
-- Python 3.10 及以上版本搭配 uv 使用 `uvx fbetter-components-mcp==1.1.2`。
-- 也可在虚拟环境中运行 `python -m pip install fbetter-components-mcp==1.1.2`，然后将客户端命令设为该环境中的 `fbetter-components-mcp`。
+- Node.js 20 及以上版本使用 `npx -y fbetter-components-mcp@1.1.1`。
+- Python 3.10 及以上版本搭配 uv 使用 `uvx fbetter-components-mcp==1.1.1`。
+- 也可在虚拟环境中运行 `python -m pip install fbetter-components-mcp==1.1.1`，然后将客户端命令设为该环境中的 `fbetter-components-mcp`。
 
 [配置示例](examples/) 包含 Claude Desktop、Cursor、VS Code、uvx 和远程接入方式。保存后重启客户端，检查工具列表。直接在终端运行时，程序会等待标准输入中的协议消息。
 

@@ -1,5 +1,7 @@
 # Fbetter Components
 
+[Agent installation guide](INSTALL.md) · [AI 客户端安装指南](INSTALL.zh-CN.md)
+
 Connect a local MCP host to [Fbetter](https://www.fbetter.tech) over Streamable HTTP. Both packages forward the host’s MCP session to the same service. Choose one connection per client.
 
 ## Direct connection
@@ -12,10 +14,10 @@ These versioned commands apply once the corresponding package is published. To r
 
 | Runtime | MCP host command | Example |
 | --- | --- | --- |
-| Node.js 20+ | `npx -y fbetter-components-mcp@1.1.2` | [Claude Desktop](examples/claude-desktop.json), [Cursor](examples/cursor.json), [VS Code](examples/vscode.json) |
-| Python 3.10+ and uv | `uvx fbetter-components-mcp==1.1.2` | [uvx](examples/uvx.json) |
+| Node.js 20+ | `npx -y fbetter-components-mcp@1.1.1` | [Claude Desktop](examples/claude-desktop.json), [Cursor](examples/cursor.json), [VS Code](examples/vscode.json) |
+| Python 3.10+ and uv | `uvx fbetter-components-mcp==1.1.1` | [uvx](examples/uvx.json) |
 
-For a persistent Python installation, run `python -m pip install fbetter-components-mcp==1.1.2` in a virtual environment. For Node.js, use `npm install -g fbetter-components-mcp@1.1.2`. Both install a command named `fbetter-components-mcp`. Use separate environments or an absolute path if both are installed.
+For a persistent Python installation, run `python -m pip install fbetter-components-mcp==1.1.1` in a virtual environment. For Node.js, use `npm install -g fbetter-components-mcp@1.1.1`. Both install a command named `fbetter-components-mcp`. Use separate environments or an absolute path if both are installed.
 
 The command waits for MCP messages on stdin. Configure it in your host, restart the host and inspect the tool list. An idle terminal is expected. Protocol messages go to stdout and diagnostics go to stderr.
 

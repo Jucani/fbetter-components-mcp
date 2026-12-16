@@ -28,7 +28,7 @@ The optional live test sends initialize, tools/list and resources/list requests.
 ## Dispatch order
 
 1. Update server.json, both manifests, npm lockfile, examples, READMEs and changelog together. The Registry package versions must exist before the Registry submission.
-2. After review, push the release commit and matching tag (for example v1.1.2). GitHub requires dispatch workflows on the default branch. Select the tag as the workflow ref, then enter the numeric version (1.1.2).
+2. After review, push the release commit and matching tag (for example v1.1.1). GitHub requires dispatch workflows on the default branch. Select the tag as the workflow ref, then enter the numeric version (1.1.1).
 3. Run Publish npm and Publish pypi separately. Skip a distribution already published manually. Test the public npx and uvx commands in clean environments.
 4. Run Publish registry last. It checks both package identities, validates the manifest and authenticates with the domain key.
 5. Verify the directory listing and installation examples. The old BMS Registry identity remains a separate record. If a release is defective, prepare a corrected version and document the change.

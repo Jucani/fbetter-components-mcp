@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fbetter-components-mcp"
-version = "1.1.2"
+version = "1.1.1"
 description = "Search BMS components, retrieve PDF datasheets and get Fbetter contact information."
 readme = "README.md"
 requires-python = ">=3.10"
