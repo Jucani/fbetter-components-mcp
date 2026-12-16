@@ -54,10 +54,18 @@ class Server(BaseHTTPRequestHandler):
 
 
 class Bridge(unittest.TestCase):
-    def exercise(self, cmd, url, live=False):
-        env = dict(os.environ, FBETTER_MCP_URL=url, PYTHONPATH=str(ROOT / "python/src"))
-        if "PY_BIN" in env:
-            env.pop("PYTHONPATH")
+    def exercise(self, cmd, fixture=None):
+        env = dict(os.environ, FBETTER_MCP_URL="https://unused.invalid/mcp")
+        if "PY_BIN" not in env:
+            env["PYTHONPATH"] = str(ROOT / "python/src")
+        if fixture:
+            env["TEST_FIXTURE"] = fixture
+            if cmd == COMMANDS["npm"]:
+                env["NODE_OPTIONS"] = "--import=" + (ROOT / "tests/fixture.mjs").as_uri()
+            else:
+                env["PYTHONPATH"] = os.pathsep.join(filter(None, [
+                    str(ROOT / "tests/fixture"), env.get("PYTHONPATH")
+                ]))
         with subprocess.Popen(cmd, cwd=ROOT, env=env, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, text=True, encoding="utf-8") as proc:
             replies = queue.Queue()
@@ -87,7 +95,7 @@ class Bridge(unittest.TestCase):
                 rpc("notifications/initialized", {})
                 names = [t["name"] for t in rpc("tools/list", {}, 2)["result"]["tools"]]
                 resources = rpc("resources/list", {}, 3)["result"]["resources"]
-                if live:
+                if not fixture:
                     print(cmd[0], names, len(resources))
                     self.assertTrue(names)
                     return
@@ -118,7 +126,7 @@ class Bridge(unittest.TestCase):
     def test_live(self):
         for key, cmd in COMMANDS.items():
             with self.subTest(package=key):
-                self.exercise(cmd, "https://www.fbetter.tech/mcp", True)
+                self.exercise(cmd)
 
 
 if __name__ == "__main__":

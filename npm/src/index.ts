@@ -2,14 +2,12 @@
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 
-async function main() {
-  const url = new URL(process.env.FBETTER_MCP_URL ?? 'https://www.fbetter.tech/mcp')
-  const local = url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
-  if (url.username || url.password || (url.protocol !== 'https:' && !local)) {
-    throw new Error('Expected HTTPS or loopback HTTP')
-  }
+const MCP_URL = 'https://www.fbetter.tech/mcp'
 
-  const remote = new StreamableHTTPClientTransport(url)
+async function main() {
+  const remote = new StreamableHTTPClientTransport(new URL(MCP_URL), {
+    requestInit: { redirect: 'error' }
+  })
   const stdio = new StdioServerTransport()
   let initId: string | number | undefined
   let stopping = false
@@ -51,6 +49,6 @@ async function main() {
 }
 
 main().catch(() => {
-  console.error('Unable to start Fbetter MCP. Check FBETTER_MCP_URL.')
+  console.error('Unable to start Fbetter MCP. Check your network connection.')
   process.exitCode = 1
 })

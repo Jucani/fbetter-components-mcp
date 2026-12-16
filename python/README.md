@@ -14,10 +14,10 @@ These versioned commands apply once the corresponding package is published. To r
 
 | Runtime | MCP host command | Example |
 | --- | --- | --- |
-| Node.js 20+ | `npx -y fbetter-components-mcp@1.1.1` | [Claude Desktop](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/claude-desktop.json), [Cursor](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/cursor.json), [VS Code](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/vscode.json) |
-| Python 3.10+ and uv | `uvx fbetter-components-mcp==1.1.1` | [uvx](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/uvx.json) |
+| Node.js 20+ | `npx -y fbetter-components-mcp@1.1.2` | [Claude Desktop](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/claude-desktop.json), [Cursor](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/cursor.json), [VS Code](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/vscode.json) |
+| Python 3.10+ and uv | `uvx fbetter-components-mcp==1.1.2` | [uvx](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/uvx.json) |
 
-For a persistent Python installation, run `python -m pip install fbetter-components-mcp==1.1.1` in a virtual environment. For Node.js, use `npm install -g fbetter-components-mcp@1.1.1`. Both install a command named `fbetter-components-mcp`. Use separate environments or an absolute path if both are installed.
+For a persistent Python installation, run `python -m pip install fbetter-components-mcp==1.1.2` in a virtual environment. For Node.js, use `npm install -g fbetter-components-mcp@1.1.2`. Both install a command named `fbetter-components-mcp`. Use separate environments or an absolute path if both are installed.
 
 The command waits for MCP messages on stdin. Configure it in your host, restart the host and inspect the tool list. An idle terminal is expected. Protocol messages go to stdout and diagnostics go to stderr.
 
@@ -35,4 +35,4 @@ The remote server supplies the live schemas, including Chinese parameter names. 
 
 ## Data and networking
 
-An internet connection is required. Requests, arguments and protocol metadata go to Fbetter. Review [privacy](https://github.com/Jucani/fbetter-components-mcp/blob/main/PRIVACY.md) before sharing data. For testing, set `FBETTER_MCP_URL` to a trusted HTTPS endpoint or a loopback HTTP fixture. This changes the recipient of your requests. No account key is required for public tools.
+An internet connection is required. Requests, arguments and protocol metadata go to Fbetter. Review [privacy](https://github.com/Jucani/fbetter-components-mcp/blob/main/PRIVACY.md) before sharing data. Both connectors use the fixed endpoint `https://www.fbetter.tech/mcp`. No account key is required for public tools.
