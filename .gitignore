@@ -1,0 +1,23 @@
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+.env*
+.npmrc
+.pypirc
+.DS_Store
+*.tgz
+.idea
+
+# Local editor settings and publishing credentials
+.idea/
+.vscode/
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.local

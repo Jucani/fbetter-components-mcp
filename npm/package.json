@@ -1,0 +1,56 @@
+{
+  "name": "fbetter-components-mcp",
+  "version": "1.1.1",
+  "description": "Search BMS components, retrieve PDF datasheets and get Fbetter contact information.",
+  "mcpName": "tech.fbetter/fbetter-components-mcp",
+  "license": "MIT",
+  "author": "Fbetter",
+  "type": "module",
+  "bin": {
+    "fbetter-components-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist/index.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "homepage": "https://www.fbetter.tech",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jucani/fbetter-components-mcp.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agent",
+    "fbetter",
+    "electronic-components",
+    "electronic-parts",
+    "semiconductors",
+    "component-search",
+    "component-selection",
+    "datasheets",
+    "bms",
+    "mosfet"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^20.19.0"
+  }
+}

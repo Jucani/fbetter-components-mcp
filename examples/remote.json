@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "fbetter-components": {
+      "url": "https://www.fbetter.tech/mcp",
+      "type": "http"
+    }
+  }
+}

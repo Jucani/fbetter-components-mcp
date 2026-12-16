@@ -1,0 +1,49 @@
+name: Publish registry
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version in server.json
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: registry
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release tag and version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          test "$GITHUB_REF" = "refs/tags/v$VERSION"
+          test "$(jq -r .version server.json)" = "$VERSION"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Install publisher
+        run: |
+          git clone --depth 1 --branch v1.8.23 https://github.com/modelcontextprotocol/registry.git "$RUNNER_TEMP/registry"
+          cd "$RUNNER_TEMP/registry"
+          go build -o "$RUNNER_TEMP/mcp-publisher" ./cmd/publisher
+      - name: Verify both distributions
+        run: |
+          version=$(jq -r .version server.json)
+          curl -fsS "https://registry.npmjs.org/fbetter-components-mcp/$version" | jq -e '.mcpName == "tech.fbetter/fbetter-components-mcp"'
+          curl -fsS "https://pypi.org/pypi/fbetter-components-mcp/$version/json" | jq -e '.info.description | contains("mcp-name: tech.fbetter/fbetter-components-mcp")'
+          "$RUNNER_TEMP/mcp-publisher" validate
+      - name: Publish with verified domain
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login dns --domain fbetter.tech
+          "$RUNNER_TEMP/mcp-publisher" publish

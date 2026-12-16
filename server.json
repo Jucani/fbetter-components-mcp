@@ -1,0 +1,79 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "tech.fbetter/fbetter-components-mcp",
+  "title": "Fbetter Components",
+  "description": "Search BMS components, retrieve PDF datasheets and get Fbetter contact information.",
+  "version": "1.1.1",
+  "websiteUrl": "https://www.fbetter.tech",
+  "repository": {
+    "url": "https://github.com/Jucani/fbetter-components-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.fbetter.tech/brand/logo.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "fbetter-components-mcp",
+      "version": "1.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "fbetter-components-mcp",
+      "version": "1.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.fbetter.tech/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "keywords": [
+        "fbetter",
+        "electronic-components",
+        "electronic-parts",
+        "semiconductors",
+        "integrated-circuits",
+        "chips",
+        "passive-components",
+        "component-search",
+        "component-selection",
+        "parametric-search",
+        "datasheets",
+        "alternative-parts",
+        "cross-reference",
+        "bom",
+        "bill-of-materials",
+        "bom-analysis",
+        "bom-sourcing",
+        "bom-optimization",
+        "component-sourcing",
+        "electronics-procurement",
+        "supply-chain",
+        "inventory",
+        "availability",
+        "lead-time",
+        "pricing",
+        "rfq",
+        "quotation",
+        "ordering",
+        "hardware-design",
+        "pcb-design",
+        "eda"
+      ]
+    }
+  }
+}

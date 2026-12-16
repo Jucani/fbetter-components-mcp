@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "fbetter-components": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "fbetter-components-mcp@1.1.1"
+      ]
+    }
+  }
+}
