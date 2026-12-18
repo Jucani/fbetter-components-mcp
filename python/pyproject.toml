@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fbetter-components-mcp"
-version = "1.1.1"
-description = "Search BMS components, retrieve PDF datasheets and get Fbetter contact information."
+version = "2.0.0"
+description = "Search and compare electronic components, source BOMs and submit confirmed RFQs."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "Fbetter"}]
-keywords = ["mcp", "mcp-server", "model-context-protocol", "ai-agent", "fbetter", "electronic-components", "electronic-parts", "semiconductors", "component-search", "component-selection", "datasheets", "bms", "mosfet"]
+keywords = ["mcp", "mcp-server", "model-context-protocol", "ai-agent", "fbetter", "electronic-components", "semiconductors", "component-search", "component-selection", "parametric-search", "component-comparison", "datasheets", "alternative-parts", "inventory", "availability", "pricing", "lead-time", "bill-of-materials", "bom", "bom-analysis", "bom-sourcing", "bom-optimization", "component-sourcing", "supply-chain", "rfq", "request-for-quote"]
 dependencies = ["mcp>=1.30,<2", "anyio>=4.5,<5"]
 
 [project.urls]

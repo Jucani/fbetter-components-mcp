@@ -26,7 +26,7 @@ jobs:
           VERSION: ${{ inputs.version }}
         run: |
           test "$GITHUB_REF" = "refs/tags/v$VERSION"
-          test "$(jq -r .version server.json)" = "$VERSION"
+          test "$(jq -r '.packages[] | select(.registryType=="npm") | .version' server.json)" = "$VERSION"
       - uses: actions/setup-node@v4
         with:
           node-version: 24

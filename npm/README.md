@@ -16,24 +16,31 @@ These versioned commands apply once the corresponding package is published. To r
 
 | Runtime | MCP host command | Example |
 | --- | --- | --- |
-| Node.js 20+ | `npx -y fbetter-components-mcp@1.1.1` | [Claude Desktop](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/claude-desktop.json), [Cursor](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/cursor.json), [VS Code](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/vscode.json) |
-| Python 3.10+ and uv | `uvx fbetter-components-mcp==1.1.1` | [uvx](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/uvx.json) |
+| Node.js 20+ | `npx -y fbetter-components-mcp@2.0.0` | [Claude Desktop](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/claude-desktop.json), [Cursor](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/cursor.json), [VS Code](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/vscode.json) |
+| Python 3.10+ and uv | `uvx fbetter-components-mcp==2.0.0` | [uvx](https://github.com/Jucani/fbetter-components-mcp/blob/main/examples/uvx.json) |
 
-For a persistent Python installation, run `python -m pip install fbetter-components-mcp==1.1.1` in a virtual environment. For Node.js, use `npm install -g fbetter-components-mcp@1.1.1`. Both install a command named `fbetter-components-mcp`. Use separate environments or an absolute path if both are installed.
+For a persistent Python installation, run `python -m pip install fbetter-components-mcp==2.0.0` in a virtual environment. For Node.js, use `npm install -g fbetter-components-mcp@2.0.0`. Both install a command named `fbetter-components-mcp`. Use separate environments or an absolute path if both are installed.
 
 The command waits for MCP messages on stdin. Configure it in your host, restart the host and inspect the tool list. An idle terminal is expected. Protocol messages go to stdout and diagnostics go to stderr.
 
-## Try it
+## 10 public tools
 
-Ask your agent to “Search for 60 V BMS MOSFETs and retrieve a datasheet for the first matching model if available.”
+Try “Use Fbetter to find 100 nF capacitors in a 0603 package rated for at least 50 V and compare matching parts.”
 
-| Current tool | Purpose |
+| Tool | Purpose |
 | --- | --- |
-| `search_parts` | Search the curated BMS selection table |
-| `get_datasheet` | Look up a PDF by exact model and read the associated MCP resource |
-| `site_profile` | Find company and inquiry contact information |
+| `search_components` | Search by part number, brand, package or technical parameters |
+| `get_component_details` | Read raw and structured specifications |
+| `get_component_datasheet` | Check for a datasheet and retrieve its link when available |
+| `compare_components` | Compare specifications for 2–10 parts |
+| `find_alternatives` | Find candidates for engineering review |
+| `check_availability` | Check available stock, prices and lead times when known |
+| `analyze_bom` | Parse CSV, TSV or JSON and consolidate quantities |
+| `source_bom` | Match BOM lines and retain unmatched parts |
+| `optimize_bom` | Prioritize lines for review and calculate totals when data is complete |
+| `request_quote` | Submit a request for quotation after explicit approval |
 
-The remote server supplies the live schemas, including Chinese parameter names. Check `tools/list` before calling tools. Website catalog coverage may differ. Live pricing, inventory, BOM automation and order placement are not advertised by this release.
+Read tools/list for current input schemas. Unknown availability does not mean zero stock. Keep BOM IDs private. They expire after 24 hours. Review items and contact details with the user before setting confirmed=true to submit an RFQ.
 
 ## Data and networking
 

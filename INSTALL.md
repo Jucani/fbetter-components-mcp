@@ -108,7 +108,7 @@ Requires Node.js 20 or later.
       "command": "npx",
       "args": [
         "-y",
-        "fbetter-components-mcp@1.1.1"
+        "fbetter-components-mcp@2.0.0"
       ]
     }
   }
@@ -125,7 +125,7 @@ Requires uv and Python 3.10 or later.
     "fbetter-components": {
       "command": "uvx",
       "args": [
-        "fbetter-components-mcp==1.1.1"
+        "fbetter-components-mcp==2.0.0"
       ]
     }
   }
@@ -146,7 +146,7 @@ node -p "require('path').resolve('dist/index.js')"
 
 ## Verify and troubleshoot
 
-Open a new chat. Look for `search_parts`, `get_datasheet` and `site_profile`. Ask “Use Fbetter to search for 60 V MOSFETs and list candidates.” Check the tool log for a real `search_parts` call.
+Open a new chat and check for 10 public tools. Ask Fbetter to find CC0603KRX7R9BB104 and show its specifications. Look for search_components and get_component_details in the tool log.
 
 - A direct browser visit may return HTTP 405. Use the MCP client connection test.
 - If npx, uvx or node is missing, specify its absolute executable path and restart the host.

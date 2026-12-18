@@ -16,6 +16,11 @@ COMMANDS = {
 }
 
 
+if target := os.getenv("RELEASE_TEST_TARGET"):
+    key = {"npm": "npm", "pypi": "python"}[target]
+    COMMANDS = {key: COMMANDS[key]}
+
+
 class Server(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -60,7 +65,7 @@ class Bridge(unittest.TestCase):
             env["PYTHONPATH"] = str(ROOT / "python/src")
         if fixture:
             env["TEST_FIXTURE"] = fixture
-            if cmd == COMMANDS["npm"]:
+            if cmd == COMMANDS.get("npm"):
                 env["NODE_OPTIONS"] = "--import=" + (ROOT / "tests/fixture.mjs").as_uri()
             else:
                 env["PYTHONPATH"] = os.pathsep.join(filter(None, [

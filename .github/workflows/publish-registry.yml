@@ -37,9 +37,10 @@ jobs:
           go build -o "$RUNNER_TEMP/mcp-publisher" ./cmd/publisher
       - name: Verify both distributions
         run: |
-          version=$(jq -r .version server.json)
-          curl -fsS "https://registry.npmjs.org/fbetter-components-mcp/$version" | jq -e '.mcpName == "tech.fbetter/fbetter-components-mcp"'
-          curl -fsS "https://pypi.org/pypi/fbetter-components-mcp/$version/json" | jq -e '.info.description | contains("mcp-name: tech.fbetter/fbetter-components-mcp")'
+          npm_version=$(jq -r '.packages[] | select(.registryType=="npm") | .version' server.json)
+          pypi_version=$(jq -r '.packages[] | select(.registryType=="pypi") | .version' server.json)
+          curl -fsS "https://registry.npmjs.org/fbetter-components-mcp/$npm_version" | jq -e '.mcpName == "tech.fbetter/fbetter-components-mcp"'
+          curl -fsS "https://pypi.org/pypi/fbetter-components-mcp/$pypi_version/json" | jq -e '.info.description | contains("mcp-name: tech.fbetter/fbetter-components-mcp")'
           "$RUNNER_TEMP/mcp-publisher" validate
       - name: Publish with verified domain
         env:

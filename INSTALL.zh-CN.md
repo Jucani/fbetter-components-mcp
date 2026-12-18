@@ -108,7 +108,7 @@ gemini mcp list
       "command": "npx",
       "args": [
         "-y",
-        "fbetter-components-mcp@1.1.1"
+        "fbetter-components-mcp@2.0.0"
       ]
     }
   }
@@ -125,7 +125,7 @@ gemini mcp list
     "fbetter-components": {
       "command": "uvx",
       "args": [
-        "fbetter-components-mcp==1.1.1"
+        "fbetter-components-mcp==2.0.0"
       ]
     }
   }
@@ -146,7 +146,7 @@ node -p "require('path').resolve('dist/index.js')"
 
 ## 验证与排错
 
-新建会话，确认工具列表包含 `search_parts`、`get_datasheet`、`site_profile`。试问「请使用 Fbetter 搜索 60 V MOSFET，并列出候选型号」。检查调用记录是否实际使用了 `search_parts`。
+新建会话，确认工具列表有 10 个公开工具。请 AI 用 Fbetter 搜索 CC0603KRX7R9BB104 并查看参数，检查调用记录中的 search_components 和 get_component_details。
 
 - 浏览器直接打开地址返回 405 时，请改用客户端的 MCP 连接测试。
 - 找不到 npx、uvx 或 node 时，填写可执行文件的绝对路径，重启客户端。

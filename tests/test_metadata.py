@@ -14,8 +14,10 @@ class Metadata(unittest.TestCase):
         self.assertEqual(server["name"], node["mcpName"])
         self.assertIn("mcp-name: " + server["name"], (ROOT / "python/README.md").read_text())
         self.assertEqual({p["registryType"] for p in server["packages"]}, {"npm", "pypi"})
+        versions = {pkg["registryType"]: pkg["version"] for pkg in server["packages"]}
+        self.assertEqual(node["version"], versions["npm"])
+        self.assertEqual(python["version"], versions["pypi"])
         for pkg in [node, python, *server["packages"]]:
-            self.assertEqual(pkg["version"], server["version"])
             self.assertEqual(pkg.get("identifier", pkg.get("name")), server["name"].split("/")[1])
         for path in (ROOT / "examples").glob("*.json"):
             config = json.loads(path.read_text())
@@ -24,4 +26,4 @@ class Metadata(unittest.TestCase):
                 self.assertEqual(entry["url"], server["remotes"][0]["url"])
             else:
                 sep = "==" if entry["command"] == "uvx" else "@"
-                self.assertEqual(entry["args"][-1], node["name"] + sep + server["version"])
+                self.assertEqual(entry["args"][-1], node["name"] + sep + versions["pypi" if sep == "==" else "npm"])

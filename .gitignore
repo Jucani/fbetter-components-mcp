@@ -21,3 +21,7 @@ __pycache__/
 *.pfx
 *.log
 *.local
+
+key.pem
+publish-npm.sh
+publish-pypi.sh
